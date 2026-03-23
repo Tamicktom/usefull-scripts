@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "Erro: a pasta atual não está dentro de um repositório Git."
+  exit 1
+fi
+
+case "${1:-}" in
+  work)
+    git config --local user.name "Usuário"
+    git config --local user.email "example@example.com"
+    echo "Git local configurado para WORK:"
+    echo "  user.name = Usuário"
+    echo "  user.email = example@example.com"
+    ;;
+  personal)
+    git config --local user.name "Usuário de Trabalho"
+    git config --local user.email "work@work.com"
+    echo "Git local configurado para PERSONAL:"
+    echo "  user.name = Usuário de Trabalho"
+    echo "  user.email = work@work.com"
+    ;;
+  *)
+    echo "Uso: gitset {work|personal}"
+    exit 1
+    ;;
+esac
