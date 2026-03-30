@@ -9,17 +9,17 @@ fi
 
 case "${1:-}" in
   work)
-    git config --local user.name "Usuário"
-    git config --local user.email "example@example.com"
-    echo "Git local configurado para WORK:"
-    echo "  user.name = Usuário"
-    echo "  user.email = example@example.com"
-    ;;
-  personal)
     git config --local user.name "Usuário de Trabalho"
     git config --local user.email "work@work.com"
-    echo "Git local configurado para PERSONAL:"
+    echo "Git local configurado para WORK:"
     echo "  user.name = Usuário de Trabalho"
+    echo "  user.email = work@work.com"
+    ;;
+  personal)
+    git config --local user.name "Usuário Pessoal"
+    git config --local user.email "work@work.com"
+    echo "Git local configurado para PERSONAL:"
+    echo "  user.name = Pessoal"
     echo "  user.email = work@work.com"
     ;;
   *)
